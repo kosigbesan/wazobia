@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="ice">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wa-Zo-Bia · one studio from a line of script to a finished film</title>
+<style>
+:root{
+  --paper:#E7EFF6; --card:#F7FAFC; --ink:#0E1F2B; --dim:#5A7286; --line:#C9D9E5;
+  --accent:#146A8C; --accent-soft:#D3E6F0; --warn:#B4530A; --warn-soft:#FBE6D2;
+  --ok:#1F6B45; --ok-soft:#D5EBDE; --stop:#9E2B2B; --stop-soft:#F7DCDC;
+  --r:14px; --r-sm:9px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:600;margin:0;letter-spacing:-.01em}
+h1{font-size:30px} h2{font-size:19px} h3{font-size:16px} h4{font-size:14px}
+a{color:var(--accent)}
+.wrap{max-width:1320px;margin:0 auto;padding:26px 26px 90px}
+/* header */
+header{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand .mark{font-family:Georgia,serif;font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.brand .mark i{font-style:normal;color:var(--accent)}
+.brand .sub{font-size:12.5px;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}
+.status{margin-left:auto;display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;
+  background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.stop{background:var(--stop-soft);color:var(--stop)}
+.pill.plain{background:#fff;color:var(--dim);border:1px solid var(--line)}
+/* layout */
+.grid{display:grid;grid-template-columns:335px minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+@media (max-width:1000px){.grid{grid-template-columns:1fr}}
+.rail{display:flex;flex-direction:column;gap:16px;position:sticky;top:18px}
+@media (max-width:1000px){.rail{position:static}}
+.card{background:var(--card);border-radius:var(--r);padding:16px 17px}
+.card h3{margin-bottom:2px}
+.card .hint{font-size:12.5px;color:var(--dim);margin:3px 0 12px}
+.card.flat{background:transparent;padding:0}
+/* tiles */
+.tiles{display:flex;flex-wrap:wrap;gap:9px}
+.tile{background:#fff;border-radius:var(--r-sm);padding:9px 12px;min-width:78px;flex:1 1 auto}
+.tile .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);display:block}
+.tile .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;display:block;line-height:1.2}
+.tile .v small{font-size:11px;font-weight:600;color:var(--dim)}
+.tile.accent .v{color:var(--accent)} .tile.warn .v{color:var(--warn)} .tile.ok .v{color:var(--ok)}
+/* fields */
+label.f{display:block;margin-bottom:10px}
+label.f span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-bottom:4px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:var(--r-sm);padding:7px 9px}
+textarea{resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+/* buttons */
+button{font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--line);
+  background:#fff;color:var(--ink);border-radius:999px;padding:6px 13px;transition:.12s}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+button.go:hover{background:#0F5670;color:#fff}
+button.ghost{background:transparent}
+button:disabled{opacity:.45;cursor:default}
+button.big{font-size:15px;padding:11px 26px}
+/* storyboard */
+.board{display:flex;flex-direction:column;gap:14px}
+.shot{background:var(--card);border-radius:var(--r);padding:15px 17px;display:grid;
+  grid-template-columns:44px minmax(0,1fr);gap:14px}
+.spine{display:flex;flex-direction:column;align-items:center;gap:6px}
+.spine .n{font-family:Georgia,serif;font-size:23px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.spine .kind{font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);font-weight:700}
+.shot .body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.shot .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.shot .top .grow{flex:1 1 auto;min-width:0}
+.acts{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.acts .sep{width:1px;height:20px;background:var(--line);margin:0 3px}
+.strip{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 10px;background:#fff;color:var(--dim);border:1px solid var(--line)}
+.chip.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.chip.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.chip.stop{background:var(--stop-soft);color:var(--stop);border-color:transparent}
+.chip.on{background:var(--accent);color:#fff;border-color:transparent}
+.yo{font-size:16px;line-height:1.55}
+.preview{display:flex;gap:9px;flex-wrap:wrap;align-items:flex-start}
+.preview img,.preview video{border-radius:var(--r-sm);background:#0E1F2B;max-height:132px;display:block}
+.note{font-size:12.5px;color:var(--dim);margin:0}
+.note.warn{color:var(--warn)} .note.ok{color:var(--ok)}
+/* report */
+.report{background:#fff;border-radius:var(--r);padding:16px 18px;font-size:13.5px}
+.report pre{background:#0E1F2B;color:#D8E6EF;border-radius:var(--r-sm);padding:12px 14px;overflow:auto;font-size:12px;line-height:1.5}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13px}
+.kv b{font-weight:600;color:var(--dim);font-weight:600}
+.help{font-size:13px;color:var(--dim);line-height:1.55}
+.help b{color:var(--ink)}
+details summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--accent);margin-top:6px}
+table.pt{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+table.pt td{padding:3px 6px 3px 0;vertical-align:top}
+table.pt td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent);font-weight:600}
+.busy{opacity:.55;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <div class="mark">Wa<i>·</i>Zo<i>·</i>Bia</div>
+    <div class="sub">wa, zo, bia · come, come, come</div>
+  </div>
+  <div class="status" id="status"></div>
+</header>
+
+<div class="grid">
+  <aside class="rail" id="rail"></aside>
+  <main class="board" id="board"></main>
+</div>
+
+</div>
+<script>
+"use strict";
+/* ------------------------------------------------------------------ state */
+
+const LS = "wazobia.v1";
+let S = {
+  film: { title: "Ìtàn Ọ̀rẹ́", slug: "itan-ore", width: 1280, height: 720, fps: 25,
+          subtitleFont: "Arial", subtitleSize: 20, lufs: -14, voiceTail: 0.6 },
+  shots: [],
+  busy: {}, health: null, prices: null, langs: null, report: null, err: null,
+  chosen: { provider: null, video: null, voice: null },
+};
+
+function save() { try { localStorage.setItem(LS, JSON.stringify({ film: S.film, shots: S.shots })); } catch (e) {} }
+function load() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS) || "null");
+    if (raw && raw.shots && raw.shots.length) { S.film = raw.film || S.film; S.shots = raw.shots; return true; }
+  } catch (e) {}
+  return false;
+}
+
+/* The sample opens the studio with something real: a Yoruba short in five
+   cuts, so every panel has content the first time it is seen. */
+function sample() {
+  S.shots = [
+    { id: "s1", kind: "title", seconds: 3, prompt: "Title card", motion: "",
+      line: { text: "", language: "yo", english: "" } },
+    { id: "s2", kind: "shot", seconds: 6, colour: "#1B3A5C",
+      prompt: "A woman in a green wrapper stands at a bus stop before dawn, Lagos, cinematic, shallow depth",
+      motion: "slow push in on her face as a danfo passes",
+      line: { text: "Ẹ kú àárọ̀, ọmọ mi", language: "yo", english: "Good morning, my child", voicePriceId: "ohun-local" } },
+    { id: "s3", kind: "shot", seconds: 6, colour: "#2E5A4B",
+      prompt: "Close on hands counting naira notes in a market stall, warm morning light",
+      motion: "the hands move, camera drifts right",
+      line: { text: "Owó tí mo fi ra ọjà", language: "yo", english: "The money I used to buy goods", voicePriceId: "ohun-local" } },
+    { id: "s4", kind: "shot", seconds: 7, colour: "#4A3B5C",
+      prompt: "An empty street after rain, reflections, a woman walks away from camera",
+      motion: "hold, she walks away, no camera move",
+      line: { text: "Mo ti padà wá, ilé ni mo ń lọ", language: "yo", english: "I have come back, it is home I am going to", voicePriceId: "ohun-local" } },
+    { id: "s5", kind: "end", seconds: 3, prompt: "End card", motion: "",
+      line: { text: "", language: "yo", english: "" } },
+  ];
+}
+
+/* ------------------------------------------------------------------ utils */
+
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+  return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function money(n) { if (n == null || isNaN(n)) return "-"; if (n === 0) return "free";
+  if (n < 0.01) return "$" + n.toFixed(4); return "$" + n.toFixed(2); }
+function fmtTime(sec) {
+  const s = Math.max(0, Math.round(sec));
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+function el(id) { return document.getElementById(id); }
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? undefined : {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(function () { return { ok: false, error: "HTTP " + r.status }; });
+  if (!r.ok && j && j.error) throw new Error(j.error);
+  return j;
+}
+
+/* ------------------------------------------------------------------ render */
+
+function render() { renderStatus(); renderRail(); renderBoard(); }
+
+function renderStatus() {
+  const h = S.health;
+  if (!h) { el("status").innerHTML = '<span class="pill plain">looking for the studio server</span>'; return; }
+  const img = h.images, vid = h.video;
+  const bits = [
+    '<span class="pill ok">film engine ready</span>',
+    h.ohun.available ? '<span class="pill ok">Ohùn · Yoruba, on this machine</span>'
+                     : '<span class="pill warn">Ohùn not found</span>',
+    img ? '<span class="pill ok">images ready</span>' : '<span class="pill plain">images need a key</span>',
+    vid ? '<span class="pill ok">video ready</span>' : '<span class="pill plain">video needs a key</span>',
+    '<span class="pill plain">subtitles ' + esc(h.subtitleFont) + '</span>',
+  ];
+  el("status").innerHTML = bits.join("");
+}
+
+function renderRail() {
+  const f = S.film, h = S.health;
+  const est = estimate();
+  const total = S.shots.reduce(function (a, s) { return a + (Number(s.seconds) || 0); }, 0);
+
+  let priceRows = "";
+  if (S.prices) {
+    const want = ["wan-2.2-i2v-flash-480", "wan-2.6-i2v-flash-720", "kling-2.6-720", "seedance-2.5-1080"];
+    priceRows = want.map(function (id) {
+      const p = S.prices.video.filter(function (x) { return x.id === id; })[0];
+      return p ? "<tr><td>" + esc(p.id.replace(/-/g, " ")) + "</td><td>" + money(p.usdPerSecond) + "/s</td></tr>" : "";
+    }).join("");
+  }
+
+  el("rail").innerHTML = `
+  <div class="card">
+    <h3>The film</h3>
+    <p class="hint">Everything below is stored on this machine and nowhere else.</p>
+    <label class="f"><span>Title</span><input id="f-title" value="${esc(f.title)}"></label>
+    <div class="row2">
+      <label class="f"><span>Size</span><select id="f-size">
+        ${[[1280,720],[1920,1080],[1080,1920],[720,1280]].map(function (s) {
+          return '<option value="' + s[0] + 'x' + s[1] + '"' + (f.width === s[0] && f.height === s[1] ? " selected" : "") + '>' + s[0] + " by " + s[1] + '</option>'; }).join("")}
+      </select></label>
+      <label class="f"><span>Frames a second</span><select id="f-fps">
+        ${[24,25,30].map(function (n) { return '<option' + (f.fps === n ? " selected" : "") + '>' + n + '</option>'; }).join("")}
+      </select></label>
+    </div>
+    <label class="f"><span>Subtitle font</span><select id="f-font">
+      ${(h ? h.subtitleFonts : ["Arial"]).map(function (n) { return '<option' + (f.subtitleFont === n ? " selected" : "") + '>' + n + '</option>'; }).join("")}
+    </select></label>
+    <p class="note">Only these fonts put a Yoruba tone mark above the dotted vowel. Segoe UI puts it to the right, which a Yoruba reader sees at once.</p>
+  </div>
+
+  <div class="card">
+    <h3>What it will cost</h3>
+    <p class="hint">Before anything is spent. Video is billed by the second, so this is the number that matters.</p>
+    <div class="tiles">
+      <div class="tile accent"><span class="k">Total</span><span class="v">${money(est.total)}</span></div>
+      <div class="tile"><span class="k">Footage</span><span class="v">${fmtTime(total)}</span></div>
+      <div class="tile"><span class="k">Shots</span><span class="v">${S.shots.filter(function (s) { return s.kind === "shot"; }).length}</span></div>
+      <div class="tile"><span class="k">A minute</span><span class="v">${money(est.perMinute)}</span></div>
+    </div>
+    <div class="kv" style="margin-top:11px">
+      <b>Images</b><span>${money(est.image)}</span>
+      <b>Video</b><span>${money(est.video)}</span>
+      <b>Voices</b><span>${money(est.voice)}</span>
+    </div>
+    ${est.unknown.length ? '<p class="note warn">Not priced: ' + esc(est.unknown.join(", ")) + "</p>" : ""}
+    <details><summary>Video prices per second</summary>
+      <table class="pt">${priceRows}</table>
+      <p class="note">Checked ${esc((S.prices || {}).date || "")}. The flash models are the value: a five minute film of thirty cuts lands near eight dollars at 720p.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>Yoruba, handled properly</h3>
+    <p class="hint">Type it however you can. This recovers the tone from 28,375 attested forms and tells you which words it had to guess.</p>
+    <label class="f"><span>Try a line</span><textarea id="yo-in" rows="2" placeholder="omo mi, e kaabo si ile wa"></textarea></label>
+    <div class="acts">
+      <button class="go" id="yo-restore">Recover the tone</button>
+      <button id="yo-say">Hear it</button>
+    </div>
+    <div id="yo-out"></div>
+  </div>
+
+  <div class="card">
+    <h3>How this fits together</h3>
+    <p class="help">
+      <b>Pictures</b> from one image provider, <b>motion</b> from the same account, <b>voice</b> from
+      Ohùn here on this machine for Yoruba and from an African language service for the rest, and
+      <b>the cutting</b> from the film engine in this studio. One project file, one output.
+      Nothing is uploaded anywhere except the single cue you ask a voice service to name.
+    </p>
+  </div>`;
+
+  const bind = function (id, fn) { const n = el(id); if (n) n.oninput = n.onchange = fn; };
+  bind("f-title", function () { S.film.title = el("f-title").value; save(); });
+  bind("f-size", function () { const p = el("f-size").value.split("x"); S.film.width = +p[0]; S.film.height = +p[1]; save(); });
+  bind("f-fps", function () { S.film.fps = +el("f-fps").value; save(); });
+  bind("f-font", function () { S.film.subtitleFont = el("f-font").value; save(); });
+  el("yo-restore").onclick = function () { yoruba("restore"); };
+  el("yo-say").onclick = function () { yoruba("say"); };
+}
+
+function renderBoard() {
+  const shots = S.shots;
+  el("board").innerHTML = `
+  <div class="card flat" style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap">
+    <div><h2>The storyboard</h2>
+    <p class="note">Write the cut, then fill it. Pictures and clips can be placeholders while the film is being built, so nothing waits on a key.</p></div>
+    <div style="margin-left:auto" class="acts">
+      <button id="b-add">Add a cut</button>
+      <button id="b-sample">Load the sample</button>
+      <button id="b-clear">Clear</button>
+    </div>
+  </div>` + shots.map(shotHtml).join("") + assembleHtml();
+
+  el("b-add").onclick = function () {
+    S.shots.push({ id: "s" + (S.shots.length + 1) + "-" + Math.random().toString(36).slice(2, 5),
+      kind: "shot", seconds: 6, colour: "#1B3A5C", prompt: "", motion: "",
+      line: { text: "", language: "yo", english: "", voicePriceId: "ohun-local" } });
+    save(); render();
+  };
+  el("b-sample").onclick = function () { sample(); save(); render(); };
+  el("b-clear").onclick = function () { S.shots = []; save(); render(); };
+
+  shots.forEach(function (s) {
+    const q = function (id) { return document.getElementById(id + "-" + s.id); };
+    const set = function (k, v) { s[k] = v; save(); };
+    if (q("kind")) q("kind").onchange = function () { set("kind", q("kind").value); render(); };
+    if (q("prompt")) q("prompt").oninput = function () { set("prompt", q("prompt").value); };
+    if (q("motion")) q("motion").oninput = function () { set("motion", q("motion").value); };
+    if (q("secs")) q("secs").oninput = function () { set("seconds", +q("secs").value || 0); renderRail(); };
+    if (q("lang")) q("lang").onchange = function () { set("line", Object.assign({}, s.line, { language: q("lang").value })); render(); };
+    if (q("text")) q("text").oninput = function () { set("line", Object.assign({}, s.line, { text: q("text").value })); };
+    if (q("eng")) q("eng").oninput = function () { set("line", Object.assign({}, s.line, { english: q("eng").value })); };
+    if (q("restore")) q("restore").onclick = function () { yoruba("restore", s.id); };
+    if (q("speak")) q("speak").onclick = function () { act(s.id, "voice"); };
+    if (q("img")) q("img").onclick = function () { act(s.id, "image"); };
+    if (q("clip")) q("clip").onclick = function () { act(s.id, "video"); };
+    if (q("del")) q("del").onclick = function () {
+      S.shots = S.shots.filter(function (x) { return x.id !== s.id; }); save(); render(); };
+  });
+
+  const asm = el("b-assemble");
+  if (asm) asm.onclick = assemble;
+}
+
+function shotHtml(s, i) {
+  const lang = (s.line && s.line.language) || "yo";
+  const voices = (S.health && S.health.voiceFor && S.health.voiceFor[lang]) || [];
+  const busy = S.busy[s.id] || "";
+  const audit = toneAuditLocal((s.line || {}).text, lang);
+
+  const chips = [];
+  if (s.image && s.image.path) chips.push('<span class="chip ok">picture</span>');
+  if (s.video && s.video.path) chips.push('<span class="chip ok">clip ' + ((s.video.seconds || s.seconds) + "s") + "</span>");
+  if (s.line && s.line.audioPath) chips.push('<span class="chip ok">voice ' + (s.line.duration ? s.line.duration.toFixed(1) + "s" : "") + "</span>");
+  if (audit.tonal && audit.bare.length) chips.push('<span class="chip warn">' + audit.bare.length + " word" + (audit.bare.length === 1 ? "" : "s") + " unmarked</span>");
+  if (audit.tonal && !audit.bare.length && (s.line || {}).text) chips.push('<span class="chip ok">tone ' + audit.coverage + "%</span>");
+  if (s.line && s.line.toneAgreement != null) chips.push('<span class="chip ok">measured tone ' + Math.round(s.line.toneAgreement * 100) + "%</span>");
+  if (!chips.length) chips.push('<span class="chip">not built yet</span>');
+
+  const preview = [];
+  if (s.image && s.image.path) preview.push('<img src="/file?path=' + encodeURIComponent(s.image.path) + '" alt="">');
+  if (s.video && s.video.path) preview.push('<video src="/file?path=' + encodeURIComponent(s.video.path) + '" muted loop playsinline controls></video>');
+  if (s.line && s.line.audioPath) preview.push('<audio src="/file?path=' + encodeURIComponent(s.line.audioPath) + '" controls></audio>');
+
+  const isCard = s.kind !== "shot";
+  return `
+  <section class="shot${busy ? " busy" : ""}">
+    <div class="spine">
+      <span class="n">${String(i + 1).padStart(2, "0")}</span>
+      <span class="kind">${esc(s.kind)}</span>
+    </div>
+    <div class="body">
+      <div class="top">
+        <label class="f" style="margin:0;width:118px"><span>Kind</span>
+          <select id="kind-${s.id}">
+            ${["shot", "title", "end"].map(function (k) { return '<option' + (s.kind === k ? " selected" : "") + '>' + k + '</option>'; }).join("")}
+          </select></label>
+        <label class="f" style="margin:0;width:104px"><span>Seconds</span>
+          <input id="secs-${s.id}" type="number" min="1" max="60" step="1" value="${Number(s.seconds) || 5}"></label>
+        <div class="strip" style="margin-left:auto">${chips.join("")}</div>
+      </div>
+
+      <label class="f"><span>${isCard ? "Card text" : "Picture"}</span>
+        <textarea id="prompt-${s.id}" rows="2" placeholder="${isCard ? "what the card says" : "describe the frame, plainly"}">${esc(s.prompt || "")}</textarea></label>
+
+      ${isCard ? "" : `<label class="f"><span>Motion, in words</span>
+        <input id="motion-${s.id}" value="${esc(s.motion || "")}" placeholder="slow push in as a danfo passes"></label>`}
+
+      <div class="row2">
+        <label class="f"><span>Language</span>
+          <select id="lang-${s.id}">${(S.langs || [{ code: "yo", name: "Yoruba" }]).map(function (l) {
+            return '<option value="' + l.code + '"' + (lang === l.code ? " selected" : "") + ">" + esc(l.name) + "</option>"; }).join("")}
+          </select></label>
+        <label class="f"><span>Meaning in English, for you</span>
+          <input id="eng-${s.id}" value="${esc((s.line || {}).english || "")}" placeholder="what the line means"></label>
+      </div>
+
+      <label class="f"><span>Line, in ${esc(lang === "yo" ? "Yorùbá" : lang)}${audit.tonal ? " (tone marks matter)" : ""}</span>
+        <textarea id="text-${s.id}" class="yo" rows="2" placeholder="${lang === "yo" ? "Ẹ kú àárọ̀, ọmọ mi" : "the line"}">${esc((s.line || {}).text || "")}</textarea></label>
+
+      <div class="acts">
+        ${audit.tonal ? '<button id="restore-' + s.id + '">Recover the tone</button><div class="sep"></div>' : ""}
+        <button id="speak-${s.id}"${(s.line || {}).text ? "" : " disabled"}>Speak it</button>
+        <button id="img-${s.id}">Picture</button>
+        <button id="clip-${s.id}">Clip</button>
+        <div class="sep"></div>
+        <button class="ghost" id="del-${s.id}">Remove</button>
+        <span class="note" style="margin-left:auto">${busy ? esc(busy) : ""}</span>
+      </div>
+
+      ${audit.tonal ? '<p class="note' + (audit.bare.length ? " warn" : "") + '">' + esc(audit.verdict) + "</p>" : ""}
+      ${s.line && s.line.voiceNote ? '<p class="note">' + esc(s.line.voiceNote) + "</p>" : ""}
+      ${preview.length ? '<div class="preview">' + preview.join("") + "</div>" : ""}
+    </div>
+  </section>`;
+}
+
+function assembleHtml() {
+  const r = S.report;
+  let inner = `
+  <div class="card flat" style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:6px">
+    <div><h2>Cut it together</h2>
+    <p class="note">Every clip is normalised to one size and one frame rate, the voice is laid on each cut,
+    the Yoruba subtitles are burned in, and the whole thing is levelled to ${S.film.lufs} LUFS, which is where YouTube plays it.</p></div>
+    <div style="margin-left:auto"><button class="go big" id="b-assemble">Assemble the film</button></div>
+  </div>`;
+  if (S.err) inner += '<p class="note warn">' + esc(S.err) + "</p>";
+  if (!r) return inner;
+
+  const held = r.segments.filter(function (s) { return s.holdSeconds > 0.05; });
+  inner += `
+  <div class="report">
+    <h3>${esc(r.title)}</h3>
+    <div class="tiles" style="margin:12px 0">
+      <div class="tile accent"><span class="k">Running time</span><span class="v">${fmtTime(r.seconds)}</span></div>
+      <div class="tile"><span class="k">Size</span><span class="v">${r.width}<small> by ${r.height}</small></span></div>
+      <div class="tile"><span class="k">Cuts</span><span class="v">${r.shots}</span></div>
+      <div class="tile ${r.measuredLufs ? "ok" : ""}"><span class="k">Loudness</span><span class="v">${r.measuredLufs == null ? "-" : r.measuredLufs.toFixed(1)}<small> LUFS</small></span></div>
+      <div class="tile"><span class="k">On disk</span><span class="v">${(r.sizeBytes / 1048576).toFixed(1)}<small> MB</small></span></div>
+    </div>
+    <div class="preview"><video src="/file?path=${encodeURIComponent(r.output)}" controls style="max-height:340px;width:100%"></video></div>
+    <div class="acts" style="margin-top:12px">
+      <button id="b-open">Open the film</button>
+      <button id="b-srt">Open the subtitles</button>
+      <button id="b-copy">Copy the report</button>
+    </div>
+    <p class="note" style="margin-top:10px">${esc(r.output)}</p>
+    ${held.length ? '<p class="note warn">' + held.length + " cut" + (held.length === 1 ? "" : "s") +
+      " had less footage than the line needed, so the last frame is held: " +
+      esc(held.map(function (s) { return s.id + " for " + s.holdSeconds.toFixed(1) + "s"; }).join(", ")) + "</p>" : ""}
+    ${r.cutShots.length ? '<p class="note">Trimmed to fit the line: ' + esc(r.cutShots.join(", ")) + "</p>" : ""}
+    <p class="note">Loudness measured on the finished file, not assumed.</p>
+  </div>`;
+  return inner;
+}
+
+/* ------------------------------------------------------------------ actions */
+
+function busy(id, msg) { S.busy[id] = msg || "working"; renderBoard(); }
+function unbusy(id) { delete S.busy[id]; renderBoard(); }
+function fail(id, e) { delete S.busy[id]; S.err = String((e && e.message) || e); renderBoard(); }
+
+async function act(id, what) {
+  const s = S.shots.filter(function (x) { return x.id === id; })[0];
+  if (!s) return;
+  S.err = null;
+  try {
+    if (what === "image") {
+      busy(id, "making the picture");
+      const r = await api("/stub", { shotId: id, kind: "image", label: s.prompt ? s.prompt.slice(0, 28) : id,
+        sub: s.kind, colour: s.colour, width: S.film.width, height: S.film.height });
+      s.image = { path: r.path, provider: r.provider };
+    }
+    if (what === "video") {
+      busy(id, "making the clip");
+      const r = await api("/stub", { shotId: id, kind: "video", label: s.prompt ? s.prompt.slice(0, 28) : id,
+        colour: s.colour, seconds: Number(s.seconds) || 5, fps: S.film.fps, width: S.film.width, height: S.film.height });
+      s.video = { path: r.path, provider: r.provider, seconds: r.seconds };
+    }
+    if (what === "voice") {
+      const line = s.line || {};
+      if (!line.text) throw new Error("write the line first");
+      busy(id, "speaking it");
+      const r = await api("/voice", { shotId: id, text: line.text, language: line.language || "yo", provider: line.voicePriceId });
+      s.line = Object.assign({}, line, {
+        text: r.restored || line.text, audioPath: r.path, duration: r.durationSeconds,
+        toneAgreement: r.toneAgreement, tones: r.tones,
+        voiceNote: r.summary || "", uncertain: r.uncertain || [],
+      });
+      if (r.uncertain && r.uncertain.length) {
+        s.line.voiceNote += " · guessed: " + r.uncertain.map(function (u) { return u.word; }).join(", ");
+      }
+    }
+    save(); unbusy(id);
+  } catch (e) { fail(id, e); }
+}
+
+/* The tone audit runs here too, so the warning appears as the line is typed
+   rather than only when the server is asked. */
+function toneAuditLocal(text, lang) {
+  const t = String(text == null ? "" : text).normalize("NFC");
+  const tonal = lang === "yo" || lang === "ha" || lang === "ig";
+  const out = { tonal: tonal, bare: [], coverage: 0, verdict: "" };
+  if (!tonal) { out.verdict = "Not a tonal language, so tone marks do not apply."; out.coverage = 100; return out; }
+  const words = t.split(/\s+/).filter(Boolean);
+  if (!words.length) { out.verdict = ""; return out; }
+  let marked = 0;
+  words.forEach(function (raw) {
+    const w = raw.replace(/^[^\p{L}\p{M}]+|[^\p{L}\p{M}]+$/gu, "");
+    if (!w) return;
+    const nfd = w.normalize("NFD");
+    let tone = 0, dots = 0;
+    for (const ch of nfd) {
+      const c = ch.codePointAt(0);
+      if (c === 0x0301 || c === 0x0300 || c === 0x0304) tone++;
+      else if (c === 0x0323) dots++;
+    }
+    if (tone > 0) marked++;
+    else if (!dots) out.bare.push(w);
+  });
+  out.coverage = Math.round(marked / words.length * 100);
+  out.verdict = out.bare.length
+    ? out.bare.length + " word" + (out.bare.length === 1 ? " carries" : "s carry") + " no tone mark, so the voice will decide: " + out.bare.slice(0, 6).join(", ")
+    : "Every word that needs a tone mark has one.";
+  return out;
+}
+
+async function yoruba(what, shotId) {
+  const input = shotId ? document.getElementById("text-" + shotId) : el("yo-in");
+  const out = shotId ? null : el("yo-out");
+  const text = (input && input.value || "").trim();
+  if (!text) return;
+  if (out) out.innerHTML = '<p class="note">asking Ohùn</p>';
+  try {
+    if (what === "restore") {
+      const r = await api("/yoruba/restore?text=" + encodeURIComponent(text));
+      if (shotId) {
+        const s = S.shots.filter(function (x) { return x.id === shotId; })[0];
+        s.line = Object.assign({}, s.line, { text: r.restored });
+        save(); render();
+      } else if (out) {
+        out.innerHTML = '<p class="yo" style="margin:9px 0 4px">' + esc(r.restored) + "</p>" +
+          '<p class="note">' + esc(r.notes.length ? r.notes.slice(0, 4).join(" · ") : "every word backed by the corpus") + "</p>";
+      }
+    }
+    if (what === "say") {
+      const r = await api("/voice", { shotId: "try", text: text, language: "yo", provider: "ohun" });
+      if (out) out.innerHTML = '<p class="yo" style="margin:9px 0 4px">' + esc(r.restored || text) + "</p>" +
+        '<audio controls src="/file?path=' + encodeURIComponent(r.path) + '" style="width:100%"></audio>' +
+        '<p class="note">' + esc(r.summary || "") + "</p>";
+    }
+  } catch (e) { if (out) out.innerHTML = '<p class="note warn">' + esc(e.message) + "</p>"; else fail(shotId, e); }
+}
+
+async function assemble() {
+  S.err = null; S.report = null;
+  el("b-assemble").disabled = true;
+  el("b-assemble").textContent = "cutting";
+  try {
+    await api("/project", { film: S.film, shots: S.shots });
+    const r = await api("/assemble", {});
+    S.report = r;
+  } catch (e) { S.err = String((e && e.message) || e); }
+  render();
+  const o = el("b-open"), t = el("b-srt");
+  if (o && S.report) o.onclick = function () { window.open("/file?path=" + encodeURIComponent(S.report.output), "_blank"); };
+  if (t && S.report && S.report.srt) t.onclick = function () { window.open("/file?path=" + encodeURIComponent(S.report.srt), "_blank"); };
+  const c = el("b-copy");
+  if (c && S.report) c.onclick = function () {
+    navigator.clipboard.writeText(JSON.stringify(S.report, null, 1));
+    c.textContent = "Copied";
+  };
+}
+
+function estimate() {
+  const rows = S.shots.filter(function (s) { return s.kind === "shot"; });
+  let image = 0, video = 0, voice = 0;
+  const unknown = [];
+  const price = function (kind, id) {
+    const list = (S.prices || {})[kind] || [];
+    return list.filter(function (p) { return p.id === id; })[0] || null;
+  };
+  rows.forEach(function (s) {
+    const i = price("image", "fal-flux-dev"); if (i) image += i.usd;
+    const v = price("video", "wan-2.6-i2v-flash-720");
+    if (v) video += v.usdPerSecond * (Number(s.seconds) || 0);
+    const vc = price("voice", (s.line || {}).voicePriceId || "ohun-local");
+    if (vc) {
+      if (vc.unit === "minute") voice += vc.usd * ((Number(s.seconds) || 5) / 60);
+      else if (vc.unit === "character") voice += vc.usd * String((s.line || {}).text || "").length;
+    }
+  });
+  const total = image + video + voice;
+  const seconds = rows.reduce(function (a, s) { return a + (Number(s.seconds) || 0); }, 0);
+  /* The film's whole running time, cards included, so the footage tile and the
+     cost-per-minute tile are talking about the same film. They used to disagree,
+     because one counted the cards and the other did not. */
+  const filmSeconds = S.shots.reduce(function (a, s) { return a + (Number(s.seconds) || 0); }, 0);
+  return { image: image, video: video, voice: voice, total: total, seconds: filmSeconds,
+    perMinute: filmSeconds ? total / (filmSeconds / 60) : 0, unknown: unknown };
+}
+
+/* ------------------------------------------------------------------ boot */
+
+(async function boot() {
+  if (!load()) sample();
+  render();
+  try {
+    const [h, p, l] = await Promise.all([api("/health"), api("/prices"), api("/languages")]);
+    S.health = h; S.prices = p; S.langs = l.languages;
+    if (h.subtitleFont) S.film.subtitleFont = S.film.subtitleFont || h.subtitleFont;
+  } catch (e) {
+    S.health = null;
+    el("status").innerHTML = '<span class="pill stop">the studio server is not running. Start it with: node server/index.js</span>';
+  }
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Output. Everything generated lands here, and none of it belongs in git.
+out/
+
+# Test scratch: generated audio, clips and frames.
+tests/_out/
+tests/_assets/
+tests/_live/
+tests/_*.txt
+tests/final_*.png
+tests/final_*.srt
+tests/cmp_*.png
+tests/font_*.png
+tests/form.png
+tests/control.png
+tests/t_*.srt
+
+# Keys never belong in a repository.
+keys.json
+.env
+.wazobia/
+
+# Editors and the OS.
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

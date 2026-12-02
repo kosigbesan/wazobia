@@ -1,0 +1,134 @@
+{
+ "film": {
+  "title": "Ìtàn Ọ̀rẹ́",
+  "slug": "itan-ore",
+  "width": 1280,
+  "height": 720,
+  "fps": 25,
+  "subtitleFont": "Arial",
+  "subtitleSize": 20,
+  "lufs": -14
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "kind": "title",
+   "seconds": 3,
+   "prompt": "Ìtàn Ọ̀rẹ́",
+   "motion": "",
+   "line": {
+    "text": "",
+    "language": "yo",
+    "english": ""
+   },
+   "image": {
+    "path": "C:\\Users\\elled\\wazobia\\out\\assets\\s1-image.png",
+    "provider": "placeholder"
+   },
+   "video": {
+    "path": "C:\\Users\\elled\\wazobia\\out\\assets\\s1-video.mp4",
+    "provider": "placeholder",
+    "seconds": 3
+   }
+  },
+  {
+   "id": "s2",
+   "kind": "shot",
+   "seconds": 6,
+   "colour": "#1B3A5C",
+   "prompt": "A woman in a green wrapper at a bus stop before dawn",
+   "motion": "slow push in",
+   "line": {
+    "text": "Ẹ kú àárọ̀ ọmọ mi",
+    "language": "yo",
+    "english": "Good morning my child",
+    "voicePriceId": "ohun-local",
+    "audioPath": "C:\\Users\\elled\\wazobia\\out\\assets\\s2-voice.wav",
+    "duration": 1.385,
+    "toneAgreement": 1
+   },
+   "image": {
+    "path": "C:\\Users\\elled\\wazobia\\out\\assets\\s2-image.png",
+    "provider": "placeholder"
+   },
+   "video": {
+    "path": "C:\\Users\\elled\\wazobia\\out\\assets\\s2-video.mp4",
+    "provider": "placeholder",
+    "seconds": 6
+   }
+  },
+  {
+   "id": "s3",
+   "kind": "shot",
+   "seconds": 6,
+   "colour": "#2E5A4B",
+   "prompt": "Hands counting naira in a market stall",
+   "motion": "drift right",
+   "line": {
+    "text": "Owó tí mo fi ra ọjà",
+    "language": "yo",
+    "english": "The money I bought goods with",
+    "voicePriceId": "ohun-local",
+    "audioPath": "C:\\Users\\elled\\wazobia\\out\\assets\\s3-voice.wav",
+    "duration": 1.415,
+    "toneAgreement": 0.964
+   },
+   "image": {
+    "path": "C:\\Users\\elled\\wazobia\\out\\assets\\s3-image.png",
+    "provider": "placeholder"
+   },
+   "video": {
+    "path": "C:\\Users\\elled\\wazobia\\out\\assets\\s3-video.mp4",
+    "provider": "placeholder",
+    "seconds": 6
+   }
+  },
+  {
+   "id": "s4",
+   "kind": "shot",
+   "seconds": 7,
+   "colour": "#4A3B5C",
+   "prompt": "An empty street after rain",
+   "motion": "hold",
+   "line": {
+    "text": "Mo ti padà wá ilé ni mo ń lọ",
+    "language": "yo",
+    "english": "I have come back, home is where I am going",
+    "voicePriceId": "ohun-local",
+    "audioPath": "C:\\Users\\elled\\wazobia\\out\\assets\\s4-voice.wav",
+    "duration": 2.155,
+    "toneAgreement": 0.891
+   },
+   "image": {
+    "path": "C:\\Users\\elled\\wazobia\\out\\assets\\s4-image.png",
+    "provider": "placeholder"
+   },
+   "video": {
+    "path": "C:\\Users\\elled\\wazobia\\out\\assets\\s4-video.mp4",
+    "provider": "placeholder",
+    "seconds": 7
+   }
+  },
+  {
+   "id": "s5",
+   "kind": "end",
+   "seconds": 3,
+   "prompt": "End card",
+   "motion": "",
+   "line": {
+    "text": "",
+    "language": "yo",
+    "english": ""
+   },
+   "image": {
+    "path": "C:\\Users\\elled\\wazobia\\out\\assets\\s5-image.png",
+    "provider": "placeholder"
+   },
+   "video": {
+    "path": "C:\\Users\\elled\\wazobia\\out\\assets\\s5-video.mp4",
+    "provider": "placeholder",
+    "seconds": 3
+   }
+  }
+ ]
+}
