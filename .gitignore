@@ -24,3 +24,6 @@ keys.json
 .idea/
 Thumbs.db
 desktop.ini
+
+# The working project file, rewritten every time the studio saves.
+project.json
