@@ -262,8 +262,32 @@ async function measureLoudness(file, project) {
 async function assemble(project, opts) {
   opts = opts || {};
   const log = opts.onProgress || function () {};
+
+  /* Accept both shapes.
+
+     The studio page keeps the film's settings under `film` and the cuts under
+     `shots`, while the assembler reads them at the top level. Without this,
+     every film the page produced was named after nothing in particular and
+     lost its title, its size and its subtitle font. Merge the nested form up
+     so a project saved by the page assembles exactly like one built by hand.
+   */
+  project = Object.assign({}, (project && project.film) || {}, project || {});
+  if (!project.shots) project.shots = [];
+
   const outDir = opts.outDir || path.join(os.homedir(), "wazobia", "out");
   const slug = L.slugify(project.title || project.slug || "film");
+
+  /* Two films with the same title must not overwrite each other, and the same
+     film must overwrite itself when it is re-cut. A short stamp over the shot
+     ids and the title gives both: stable for one project, distinct between two.
+     This was a real loss: a film made with the free pictures was silently
+     replaced by a later test film that happened to share a title. */
+  function stamp(text) {
+    let h = 2166136261;
+    for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h.toString(36).slice(0, 5);
+  }
+  const name = slug + "-" + stamp(((project.shots || []).map(function (s) { return s.id; }).join(",")) + "|" + (project.title || ""));
   const work = path.join(outDir, slug + "-work");
   fs.mkdirSync(work, { recursive: true });
   fs.mkdirSync(outDir, { recursive: true });
@@ -357,7 +381,7 @@ async function assemble(project, opts) {
 
   /* 8. final pass */
   log("Final pass");
-  const output = path.join(outDir, slug + ".mp4");
+  const output = path.join(outDir, name + ".mp4");
   const args = ["-y", "-v", "error", "-i", muxed];
   const filters = [];
   /* Labels inside a filter graph need their brackets. "0:a" is a stream
