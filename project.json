@@ -44,7 +44,7 @@
     "english": "Good morning my child",
     "voicePriceId": "ohun-local",
     "audioPath": "C:\\Users\\elled\\wazobia\\out\\assets\\s2-voice.wav",
-    "duration": 1.385,
+    "duration": 1.305,
     "toneAgreement": 1
    },
    "image": {
@@ -70,7 +70,7 @@
     "english": "The money I bought goods with",
     "voicePriceId": "ohun-local",
     "audioPath": "C:\\Users\\elled\\wazobia\\out\\assets\\s3-voice.wav",
-    "duration": 1.415,
+    "duration": 1.645,
     "toneAgreement": 0.964
    },
    "image": {
@@ -96,8 +96,8 @@
     "english": "I have come back, home is where I am going",
     "voicePriceId": "ohun-local",
     "audioPath": "C:\\Users\\elled\\wazobia\\out\\assets\\s4-voice.wav",
-    "duration": 2.155,
-    "toneAgreement": 0.891
+    "duration": 2.195,
+    "toneAgreement": 0.946
    },
    "image": {
     "path": "C:\\Users\\elled\\wazobia\\out\\assets\\s4-image.png",

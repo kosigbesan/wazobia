@@ -216,7 +216,7 @@ function cardArgs(seg, output, plan, project) {
   const fg = project.cardTextColour || "0xEAF2F8";
   const size = Math.round(plan.height * 0.062);
   const small = Math.round(plan.height * 0.028);
-  const text = L.escapeDrawtext(seg.text || (seg.kind === "title" ? (project.title || "") : ""));
+  const text = L.escapeDrawtext(seg.cardText || seg.text || (seg.kind === "title" ? (project.title || "") : ""));
   const sub = L.escapeDrawtext(seg.kind === "title" ? (project.subtitle || "") : (project.endText || ""));
   const filters = [
     "drawtext=text='" + text + "':fontfile='" + FONT + "':fontcolor=" + fg + ":fontsize=" + size +
@@ -295,23 +295,29 @@ async function assemble(project, opts) {
   log("Planned " + plan.segments.length + " shots, " + plan.totalSeconds.toFixed(1) + " seconds");
 
   /* 3. one normalised picture and one exact length of sound per shot */
-  const videoFiles = [], audioFiles = [];
+  const videoFiles = [], audioFiles = [], missing = [];
   for (const seg of plan.segments) {
     const vOut = path.join(work, "v" + String(seg.index).padStart(3, "0") + ".mp4");
     const aOut = path.join(work, "a" + String(seg.index).padStart(3, "0") + ".wav");
     log("Shot " + (seg.index + 1) + " of " + plan.segments.length);
     if (seg.kind === "title" || seg.kind === "end") {
       await run("ffmpeg", cardArgs(seg, vOut, plan, project));
+    } else if (!seg.videoPath || !fs.existsSync(seg.videoPath)) {
+      /* No footage for this cut. Do not refuse to make the film: put a labelled
+         card where the shot goes, say so in the report, and let the rest of it
+         come together. A film with a gap you can see is more useful than an
+         error, and it is how you find out which shots are still missing. */
+      missing.push(seg.id);
+      seg.cardText = "no footage yet\n" + seg.id;
+      await run("ffmpeg", cardArgs(seg, vOut, plan, project));
     } else {
-      if (!seg.videoPath || !fs.existsSync(seg.videoPath)) {
-        throw new Error("shot " + seg.id + " has no video file to assemble");
-      }
       await run("ffmpeg", normalizeArgs(seg.videoPath, vOut, seg, plan));
     }
     await run("ffmpeg", audioArgs(seg, aOut, plan));
     videoFiles.push(vOut);
     audioFiles.push(aOut);
   }
+  if (missing.length) log("Cuts with no footage, filled with a card: " + missing.join(", "));
 
   /* 4. concatenate picture and sound */
   log("Joining the picture");
@@ -398,6 +404,7 @@ async function assemble(project, opts) {
     targetLufs: target,
     segments: plan.segments,
     sizeBytes: fs.existsSync(output) ? fs.statSync(output).size : 0,
+    missingShots: missing,
   };
   log("Done");
   return report;

@@ -61,6 +61,58 @@ function pickUrl(x) {
 
 /* ------------------------------------------------------------------ images */
 
+/* The one that needs no account, no key and no card.
+
+   It answers with image bytes rather than JSON, and it throttles: one image
+   every 45 seconds per address on the free tier. That is not a blocker, it is a
+   schedule, and the studio paces itself around it. A key, from here or from
+   fal or Replicate, removes the wait. */
+const pollinations = {
+  id: "pollinations", kind: "image", label: "Pollinations (free, no key)",
+  needs: [], keyNames: "", expects: "image", free: true, perMinute: 1.33,
+  throttleSeconds: 45,
+  ready: function () { return true; },
+  build: function (cfg, req) {
+    /* This service snaps to sizes it likes rather than honouring arbitrary ones.
+       Ask for 1280 by 760 and it hands back 996 by 551, which is neither the
+       size nor the aspect that was asked for. So the request is made in the
+       sizes it actually serves, and the shot is scaled to the film afterwards.
+
+       The free tier tops out around 1024 on the long side. That is the honest
+       limit of a free picture, and the studio says so rather than upscaling
+       quietly and calling it full resolution. */
+    const wantW = Number(req.width) || 1280, wantH = Number(req.height) || 720;
+    const aspect = wantW / wantH;
+    let w, h;
+    if (aspect > 1.2) { w = 1024; h = Math.round(1024 / aspect); }
+    else if (aspect < 0.83) { w = Math.round(1024 * aspect); h = 1024; }
+    else { w = 1024; h = 1024; }
+    /* Extra height so the watermark strip can be cut off afterwards. */
+    const reqH = h + 40;
+    const model = req.model || "flux";
+    const q = "width=" + w + "&height=" + reqH + "&seed=" + (req.seed == null ? Math.floor(Math.random() * 1e6) : req.seed) +
+      "&model=" + model + "&nologo=true&enhance=false";
+    return {
+      url: "https://image.pollinations.ai/prompt/" + encodeURIComponent(req.prompt || "a film still") + "?" + q,
+      init: { method: "GET", headers: { "User-Agent": "wazobia/1" } },
+      expects: "image",
+      cropWatermark: 40,
+      askedWidth: w, askedHeight: reqH, targetWidth: wantW, targetHeight: wantH,
+    };
+  },
+  parse: function (res, bytes, contentType) {
+    if (bytes && /json/i.test(contentType || "")) {
+      let j = null;
+      try { j = JSON.parse(bytes.toString("utf8")); } catch (e) { j = null; }
+      const msg = j && j.error && j.error.message ? j.error.message : "the free image service refused";
+      const retry = msg && /retry after (\d+)/i.exec(msg);
+      return { ok: false, error: msg, retryAfterSeconds: retry ? Number(retry[1]) : null };
+    }
+    if (!bytes || bytes.length < 2000) return { ok: false, error: "the image came back empty" };
+    return { ok: true, bytes: bytes, contentType: contentType || "image/jpeg" };
+  },
+};
+
 const falImage = {
   id: "fal-image", kind: "image", label: "fal.ai (image)", needs: ["FAL_KEY"], keyNames: "FAL_KEY",
   ready: function (cfg) { return !!cfg.FAL_KEY; },
@@ -212,12 +264,28 @@ const spitch = {
   parse: audioParser("Spitch"),
 };
 
+/* Speech with no key at all, from the service behind Edge's read aloud.
+
+   It has no Yoruba, no Hausa and no Igbo, which is why the local Ohùn voice
+   exists. What it does have is Nigerian English, Swahili and Amharic, and it
+   costs nothing, so it is offered for those and named honestly. */
+const edgetts = {
+  id: "edgetts", kind: "voice", label: "Edge voices (free, no key)",
+  needs: [], keyNames: "", local: true, free: true,
+  languages: ["en-NG", "en", "sw", "am", "pcm"],
+  voiceCloning: false,
+  cloningNote: "no cloning here, but anything it says can be cloned onto any voice with the local clone, free. It has no Yoruba, Hausa or Igbo, so Pidgin is read in a Nigerian English voice",
+  ready: function () { return true; },
+  parse: audioParser("Edge voices"),
+};
+
 /* ------------------------------------------------------------------ registry */
 
 const PROVIDERS = {
+  pollinations: pollinations,
   "fal-image": falImage, "replicate-image": replicateImage,
   "fal-video": falVideo, "replicate-video": replicateVideo,
-  plotweaver: plotweaver, orinode: orinode, spitch: spitch,
+  plotweaver: plotweaver, orinode: orinode, spitch: spitch, edgetts: edgetts,
 };
 
 function forKind(kind) {
@@ -229,7 +297,10 @@ function forKind(kind) {
 function voicesFor(language) {
   return forKind("voice").filter(function (p) {
     return (p.languages || []).indexOf(language) >= 0;
-  }).map(function (p) { return { id: p.id, label: p.label, cloning: !!p.voiceCloning, note: p.cloningNote || "" }; });
+  }).map(function (p) {
+    return { id: p.id, label: p.label, cloning: !!p.voiceCloning, local: !!p.local,
+      free: !!p.free, note: p.cloningNote || "" };
+  });
 }
 
 function describe(cfg) {
@@ -251,5 +322,6 @@ module.exports = {
   PROVIDERS: PROVIDERS, forKind: forKind, voicesFor: voicesFor, describe: describe,
   multipart: multipart, pickUrl: pickUrl, audioParser: audioParser,
   falImage: falImage, replicateImage: replicateImage, falVideo: falVideo, replicateVideo: replicateVideo,
-  plotweaver: plotweaver, orinode: orinode, spitch: spitch,
+  plotweaver: plotweaver, orinode: orinode, spitch: spitch, edgetts: edgetts,
+  pollinations: pollinations,
 };

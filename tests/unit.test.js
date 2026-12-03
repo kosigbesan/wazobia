@@ -149,9 +149,31 @@ chk("free reads as free", C.money(0), "free");
 
 /* ------------------------------------------------------------ the generators */
 
-chk("two image providers are wired", P.forKind("image").length, 2);
+chk("three image providers are wired", P.forKind("image").length, 3);
 chk("two video providers are wired", P.forKind("video").length, 2);
-chk("three hosted voices plus the local one", P.forKind("voice").length, 3);
+chk("four voice providers are wired", P.forKind("voice").length, 4);
+
+/* The free paths have to be reachable with an empty config, or "you can start
+   today with no account" is not true. */
+const freeImages = P.forKind("image").filter(function (p) { return p.ready({}); });
+chk("a picture provider works with no key at all", freeImages.length >= 1, true);
+chk("the keyless picture provider is the free one", freeImages[0].id, "pollinations");
+chk("the keyless picture provider declares its wait", freeImages[0].throttleSeconds > 0, true);
+chk("the free picture provider asks for image bytes, not json", freeImages[0].expects, "image");
+const freeVoices = P.forKind("voice").filter(function (p) { return p.ready({}); });
+chk("a voice works with no key at all", freeVoices.length >= 1, true);
+chk("the free voice has no Yoruba, which is why the local one exists",
+  (freeVoices[0].languages || []).indexOf("yo"), -1);
+chk("the free voice does have Nigerian English", (freeVoices[0].languages || []).indexOf("en-NG") >= 0, true);
+
+/* The free picture request has to ask for a size the service actually serves. */
+const pReq = P.pollinations.build({}, { prompt: "x", width: 1920, height: 1080 });
+chk("the free picture request stays inside the free tier's ceiling", /width=1024/.test(pReq.url), true);
+chk("it asks for extra height for the watermark strip", /height=616/.test(pReq.url), true);
+chk("it knows the film size it is standing in for", pReq.targetWidth, 1920);
+chk("a refusal is reported as a wait, not a failure", P.pollinations.parse(null,
+  Buffer.from('{"error":{"message":"Free limit reached: 1 image every 45 seconds per IP. Retry after 7s"}}'),
+  "application/json").retryAfterSeconds, 7);
 
 const yoVoices = P.voicesFor("yo");
 chk("Yoruba has hosted voices", yoVoices.length >= 2, true);

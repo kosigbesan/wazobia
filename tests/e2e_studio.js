@@ -50,7 +50,11 @@ const SHOTS = [
   chk("the film engine reports ready", health.body.assembly, "ready, ffmpeg is on this machine");
   chk("Ohùn is found on this machine", health.body.ohun.available, true);
   chk("the subtitle font is a tested one", health.body.subtitleFonts.indexOf(health.body.subtitleFont) >= 0, true);
-  chk("no image provider is configured, as expected without a key", health.body.images, false);
+  /* The world changed for the better: pictures no longer need a key at all, so
+     this asserts the free path is there rather than that it is missing. */
+  chk("pictures work with no key at all", health.body.images, true);
+  chk("the free paths are declared", !!health.body.free, true);
+  chk("the free picture wait is declared", /45 seconds/.test(health.body.free.images), true);
 
   const prices = await call("/prices");
   chk("the price table is served", prices.body.video.length > 5, true);

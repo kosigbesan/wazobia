@@ -1,0 +1,19 @@
+{
+ "source_seconds": 1.385,
+ "target_seconds": 16.0,
+ "frames_source": 277,
+ "frames_target": 3201,
+ "voiced_source": 255,
+ "voiced_target": 879,
+ "source_median_f0": 110.85,
+ "target_median_f0": 235.1,
+ "register_ratio": 2.1209,
+ "pitch_shift_semitones": 13.02,
+ "timbre_blend": 1.0,
+ "distance_source_to_target": 1.6324,
+ "distance_output_to_target": 0.8965,
+ "closer_to_target": true,
+ "improvement_percent": 45.1,
+ "out": "C:/Users/elled/wazobia/tests/_clone/cloned.wav",
+ "out_seconds": 1.385
+}
